@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>شهادة صلاحية</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="page">
+      <!-- أزرار التحكم (تظهر فقط في وضع العرض) -->
+      <div
+        class="controls no-print"
+        style="justify-content: flex-start; gap: 10px; margin-bottom: 12px"
+      >
+        <button
+          type="button"
+          id="resetBtn"
+          class="btn-reset"
+          aria-label="إعادة تعيين"
+        >
+          🗑️ إعادة تعيين
+        </button>
+        <button type="button" id="printBtn" class="btn-print">طباعة</button>
+        <div
+          id="validationBanner"
+          class="validation-banner"
+          
+        ></div>
+        <button id="savePdfBtn">حفظ كـ PDF</button>
+      </div>
+      <div class="header">
+        <!-- GIZA logo (SVG approximation) - تم إزالة محتوى SVG غير المتوفر -->
+        <div class="logo eagle" aria-hidden="true">
+          <!-- Placeholder for Giza Logo --><img src="assets/eltenmia.jpg" alt="شعار الجيزة" width="86" height="86" style="object-fit:contain;">
+
+        </div>
+        <div class="header-title">
+          <h1 class="font-reem">شهادة موافقة</h1>
+          <p class="font-reem">منشأة لإشتراطات الوقاية من أخطار الحريق</p>
+          <div class="red-text font-reem">{منظومة الشباك الواحد}</div>
+        </div>
+        <!-- Eagle image (embedded) -->
+        <div class="logo eagle" aria-hidden="true">
+          <!-- Placeholder for Eagle Image --><img
+            src="assets/sora.jpg"
+            alt="شعار النسر"
+            width="116"
+            height="85"
+            style="object-fit: contain"
+          />
+        </div>
+      </div>
+      <img
+        src="assets/table_certicate.png"
+        alt="شعار النسر"
+        class="table_certifcate"
+      />
+      <!-- بداية حقول النموذج -->
+      <fieldset class="section-box">
+        <div class="form-group">
+          <label for="requestingAuthority"
+            >الإدارة العامة للحماية المدنية بالجيزة - إدارة الحماية المدنية 6
+            أكتوبر</label
+          >
+        </div>
+        <legend>بيانات الطلب</legend>
+        <div class="form-group">
+          <label for="requestingAuthority">الجهة الطالبة :</label>
+          <input type="text" id="requestingAuthority" placeholder="" />
+        </div>
+
+        <div class="form-row">
+          <label for="licenseNumber" class="emaa">إيماء لكتاب سيادتكم للإداره برقم :</label>
+          <div class="input-group">
+            <input
+              type="text"
+              id="licenseNumber"
+              class="book-number"
+              placeholder=""
+            />
+          </div>
+          <label for="day" class="date-to-date">بتاريخ :</label>
+          <div class="group-time">
+            <div class="date-field">
+              <input
+                maxlength="2"
+                id="day"
+                oninput="moveNext(this, 'month')"
+                class="date-test"
+                id="fromDay"
+                placeholder="يوم"
+              />
+              /
+              <input
+                maxlength="2"
+                id="month"
+                oninput="moveNext(this, 'year')"
+                class="date-test"
+                id="fromMonth"
+                placeholder="شهر"
+              />
+              /
+
+              <input
+                maxlength="4"
+                class="date-test"
+                id="year"
+                placeholder="سنة"
+              />
+            </div>
+          </div>
+          <label for="inspection" class="short_space">بشأن معاينة :</label>
+          <div class="input-group">
+            <input
+              id="inspection"
+              class="moeana inspection-field"
+              maxlength="20"
+              placeholder=""
+            />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="city">مدينة :</label>
+          <input type="text" id="city" placeholder="" style="flex: 1" />
+          <label for="village">قرية :</label>
+          <input type="text" id="village" placeholder="" style="flex: 1" />
+        </div>
+
+        <div class="form-group">
+          <label for="address">العنوان :</label>
+          <input type="text" id="address" placeholder="" />
+        </div>
+        <div class="form-group">
+          <label for="businessActivity">نشاط المنشأة :</label>
+          <input type="text" id="businessActivity" placeholder="" />
+        </div>
+        <div class="form-group">
+          <label for="siteInfo">بيانات الموقع :</label>
+          <input type="text" id="siteInfo" placeholder="" />
+        </div>
+        <div class="form-row">
+          <label for="area">المساحة :</label>
+          <input type="text" id="area" style="flex: 2" />
+          <label for="floorsCount">عدد الطوابق :</label>
+          <input
+            class="count_floors"
+            id="floorsCount"
+            placeholder=""
+            style="flex: 1"
+          />
+        </div>
+        <div class="form-group">
+          <label for="owner">المالك/المسئول:</label>
+          <input type="text" id="owner" placeholder="" />
+        </div>
+        <div class="divider"></div>
+        <div class="opinion-header">
+          <h2>رأي إدارة الحماية المدنية</h2>
+          <p>بالانتقال والمعاينة</p>
+        </div>
+
+        <div class="form-row single-line">
+          <span class="fire-text"
+            >تري الإدارة بأن المنشأة مستوفاة لاشتراطات أمن الحريق فقط من
+            تاريخ</span
+          >
+          <div class="date-field">
+            <input
+              type="text"
+              maxlength="2"
+              class="date-test"
+              id="fromDay"
+              placeholder="يوم"
+            />
+            /
+            <input
+              type="text"
+              maxlength="2"
+              class="date-test"
+              id="fromMonth"
+              placeholder="شهر"
+            />
+            /
+            <input
+              type="text"
+              maxlength="4"
+              class="date-test"
+              id="fromYear"
+              placeholder="سنة"
+            />
+          </div>
+          <span class="fire-text">حتى</span>
+          <div class="date-field">
+            <input
+              type="text"
+              maxlength="2"
+              class="date-test"
+              id="toDay"
+              readonly
+              placeholder="يوم"
+            />
+            /
+            <input
+              type="text"
+              maxlength="2"
+              class="date-test"
+              id="toMonth"
+              readonly
+              placeholder="شهر"
+            />
+            /
+            <input
+              type="text"
+              maxlength="4"
+              class="date-test"
+              id="toYear"
+              readonly
+              placeholder="سنة"
+            />
+          </div>
+        </div>
+
+        <div class="form-suggesstion">
+          <label for="">توصيات :</label>
+          <input
+            type="text"
+            id="recommendations"
+            class="recommendation-line"
+            placeholder=""
+          />
+        </div>
+        <div class="form-suggesstion">
+          <input
+            type="text"
+            class="recommendation-line"
+            id="address1"
+            placeholder=""
+          />
+        </div>
+        <div class="form-suggesstion">
+          <input
+            type="text"
+            class="recommendation-line"
+            id="address2"
+            placeholder=""
+          />
+        </div>
+        <div class="form-suggesstion">
+          <input
+            type="text"
+            class="recommendation-line"
+            id="address3"
+            placeholder=""
+          />
+        </div>
+        <div class="form-suggesstion">
+          <input
+            type="text"
+            class="recommendation-line"
+            id="address4"
+            placeholder=""
+          />
+        </div>
+        <div class="form-suggesstion">
+          <input
+            type="text"
+            class="recommendation-line"
+            id="address5"
+            placeholder=""
+          />
+        </div>
+      </fieldset>
+
+      <div class="form-row"></div>
+      <div class="footer">
+        <div class="signature-box">
+          <div class="sig-lines">
+            <div class="dot-line">...../</div>
+            <div class="dot-line-2">..............</div>
+          </div>
+          <p class="zobat">الضابط القائم بالمعاينة</p>
+        </div>
+        <div class="signature-box">
+          <div class="sig-lines">
+            <div class="dot-line">...../</div>
+            <div class="dot-line-2">..............</div>
+          </div>
+          <p class="zobat">رئيس قسم الوقاية</p>
+        </div>
+        <div class="signature-box">
+          <div class="sig-lines">
+            <div class="dot-line">...../</div>
+            <div class="dot-line-2">..............</div>
+          </div>
+          <p class="zobat">رئيس قسم الإطفاء</p>
+        </div>
+        <div class="signature-box">
+          <div class="sig-lines">
+            <div class="dot-line">...../</div>
+            <div class="dot-line-2">..............</div>
+          </div>
+
+          <p class="zobat">مدير إدارة الحماية المدنية باكتوبر</p>
+        </div>
+      </div>
+      <div class="footer-director">
+        <p class="rank">لواء /</p>
+        <p class="name">محمد عدلي</p>
+        <p class="title">المدير العام</p>
+      </div>
+    </div>
+    <script src="js/home.js" defer></script>
+
+    <script>
+      const assetsPath = new URLSearchParams(location.search).get("assetsPath");
+      const cairo = `
+        @font-face {
+            font-family: 'Cairo';
+            src: url('${assetsPath}/fonts/Cairo-VariableFont_wght.ttf') format('truetype');
+            font-weight: 100 900;
+            font-style: normal;
+        }
+    `;
+
+      const style = document.createElement("style");
+      style.innerHTML = cairo;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>

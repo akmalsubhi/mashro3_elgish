@@ -1,0 +1,931 @@
+                             * {
+                                 box-sizing: border-box;
+                                 margin: 0;
+                                 padding: 0
+                             }
+                             /* تحديد حجم الخط الأساسي ليكون مناسباً للطباعة */
+                             
+                             html,
+                             body {
+                                 height: 100%;
+                                 background: #e8eaf6;
+                                 /* font-family: 'Cairo', Arial, sans-serif; */
+                                 direction: rtl;
+                                 font-size: 12pt;
+                                 padding-top: 35px
+                             }
+                             /* تحديد أبعاد الصفحة لتكون قريبة من A4 في وضع العرض على الشاشة */
+                             
+                             .page {
+                                 max-width: 210mm;
+                                 /* عرض A4 */
+                                 min-height: 297mm;
+                                 /* ارتفاع A4 */
+                                 margin: 20px auto;
+                                 background: #fdfdfd;
+                                 padding: 20mm;
+                                 /* هوامش مناسبة للطباعة */
+                                 border: 1px solid #d7dbe6;
+                                 box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+                                 page-break-after: always;
+                                 /* لضمان أن كل صفحة تطبع بشكل منفصل إذا كان هناك محتوى إضافي */
+                             }
+                             /* إخفاء عناصر التحكم في وضع الطباعة */
+                             
+                             .controls {
+                                 display: flex;
+                                 gap: 12px;
+                                 justify-content: flex-end;
+                                 margin-bottom: 16px
+                             }
+                             .section-box {
+    border: 1px solid #ccc;
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.section-box legend {
+    padding: 0 10px;
+    font-weight: bold;
+    color: #333;
+    font-size: 18px;
+}
+
+                             
+                             button {
+                                 padding: 8px 14px;
+                                 border-radius: 6px;
+                                 border: 0;
+                                 cursor: pointer;
+                                 font-weight: 700
+                             }
+                             
+                             .btn-print {
+                                 background: #fff;
+                                 border: 2px solid #444;
+                                 color: #222
+                             }
+                             
+                             .btn-reset:hover {
+                                 transform: translateY(-2px);
+                                 transition: .15s ease;
+                             }
+                             
+                             .btn-download {
+                                 background: #2563eb;
+                                 color: #fff
+                             }
+                             /* تنسيق حقول الإدخال والقراءة */
+                             
+                             .readonly-textarea {
+                                 flex: 1;
+                                 min-height: 84px;
+                                 padding: 10px;
+                                 background: transparent;
+                                 font-size: 13px;
+                                 resize: none;
+                                 pointer-events: none;
+                                 color: transparent;
+                                 caret-color: transparent;
+                             }
+                             
+                             .group-time {
+                                 display: flex;
+                                 gap: 8px;
+                                 width: 178px;
+                                 align-items: center;
+                             }
+                             
+                             .date-input {
+                                 width: 120px;
+                                 text-align: center;
+                                 border: none;
+                                 border-bottom: 2px dotted #9ca3af;
+                                 font-size: 13px;
+                                 padding: 6px 4px;
+                                 background: transparent;
+                                 outline: none;
+                                 letter-spacing: 1px;
+                             }
+                             
+                             .fire-text {
+                                 font-weight: bold;
+                                 font-size: 15px;
+                             }
+                             
+                             .date-field {
+                                 display: flex;
+                                 align-items: center;
+                                 text-align: center;
+                                 gap: 4px;
+                                 /* زدنا الفجوة قليلاً لتعويض صغر الحقول */
+                                 background: transparent;
+                                 font-size: 13px;
+                             }
+                             
+                             .date-part {
+                                 width: 22px;
+                                 text-align: center;
+                                 border: none;
+                                 border-bottom: 1px solid #000;
+                                 background: transparent;
+                                 outline: none;
+                                 font-size: 13px;
+                                 /* font-family: inherit; */
+                             }
+                             
+                             .table_certifcate {
+                                 margin-right: 520px;
+                                 margin-top: -69px;
+                             }
+                             
+                             .date-test {
+                                 width: 25px;
+                                 /* تصغير عرض حقل اليوم والشهر */
+                                 text-align: center;
+                                 padding: 4px 2px;
+                                 /* تقليل الحشو الأفقي */
+                                 border: none;
+                                 border-bottom: 1px dotted #9ca3af;
+                                 background: transparent;
+                                 font-size: 12pt;
+                                 outline: none;
+                                 min-width: 25px;
+                                 /* تحديد حد أدنى مناسب */
+                             }
+                             
+                             .date-test#fromYear,
+                             .date-test#toYear {
+                                 width: 45px;
+                                 /* عرض مناسب لأربع أرقام */
+                                 min-width: 45px;
+                             }
+                             /* تعديل حقول التاريخ في السطر الأول أيضًا */
+                             
+                             .date-field input {
+                                 width: 22px;
+                                 /* تصغير عرض حقل اليوم والشهر */
+                                 text-align: center;
+                             }
+                             
+                             .date-field input#year {
+                                 width: 40px;
+                                 /* تصغير عرض حقل السنة */
+                             }
+                             
+                             .date-to-date {
+                                 min-width: 36px;
+                                 font-weight: bold;
+                                 font-size: 14pt;
+                                 color: black;
+                                 white-space: nowrap;
+                             }
+                             /* تعديل بسيط على حاوية التاريخ لتقليل المسافات */
+                             
+                             .date-field {
+                                 gap: 0px;
+                                 /* تقليل الفجوة بين حقول التاريخ */
+                             }
+                             
+                             .count_floors {
+                                 width: 57px;
+                                 padding: 4px;
+                                 border: none;
+                                 border-bottom: 1px dotted #9ca3af;
+                                 background: transparent;
+                                 font-size: 13pt;
+                                 font-weight: 700;
+                                 outline: none;
+                                 min-width: 228px;
+                             }
+                             
+                             .zobat {
+                                 font-size: 12px;
+                                 font-weight: bold;
+                             }
+                             
+                             .date-part {
+                                 width: 18px;
+                                 /* <-- تصغير عرض حقل اليوم والشهر */
+                                 text-align: center;
+                                 border: none;
+                                 border-bottom: 1px solid #000;
+                                 background: transparent;
+                                 outline: none;
+                                 font-size: 13px;
+                                 font-family: inherit;
+                                 padding: 2px 0;
+                                 /* إضافة مساحة داخلية بسيطة */
+                             }
+                             
+                             .date-part:last-child {
+                                 width: 35px;
+                                 /* <-- تصغير عرض حقل السنة بشكل مناسب */
+                             }
+                             
+                             .font-reem {
+                                 font-family: 'AL-Battar';
+                                 src: url('assets/fonts/AL-Battar.ttf') format('truetype');
+                                 font-weight: normal;
+                                 font-style: normal;
+                             }
+                             
+                             @font-face {
+                                 font-family: 'Cairo';
+                                 src: url('${assetsPath}/fonts/Cairo-VariableFont_wght.ttf') format('truetype');
+                                 font-weight: 100 900;
+                                 font-style: normal;
+                             }
+                             
+                             .recommendation-lines-inline {
+                                 flex: 1;
+                                 display: flex;
+                                 flex-direction: column;
+                                 gap: 14px;
+                                 /* مسافة بين السطور */
+                                 width: 100%;
+                             }
+                             
+                             .emaa {
+                                 min-width: 36px;
+                                 font-weight: bold;
+                                 font-size: 16pt;
+                                 color: black;
+                                 white-space: nowrap;
+                             }
+                             
+                             .area-input {
+                                 text-align: right;
+                                 font-size: 12pt;
+                             }
+                             
+                             input.book-number {
+                                 text-align: center;
+                                 /* يحط النص في الوسط */
+                                 direction: ltr;
+                                 /* يفضل وضعه LTR للأرقام عشان تبان من اليسار لليمين داخل الوسط */
+                             }
+                             
+                             .date-field-input {
+                                 text-align: center;
+                                 /* يحط النص في المنتصف */
+                                 direction: ltr;
+                                 /* يجبر الكتابة من اليسار لليمين داخل الوسط */
+                             }
+                             
+                             .recommendation-input {
+                                 display: block;
+                                 width: 100%;
+                                 margin-top: -8px;
+                                 /* بدل -20 */
+                                 border: none;
+                                 border-bottom: 2px dotted #000;
+                                 background: transparent;
+                                 font-size: 14pt;
+                                 padding: 2px 8px 0 8px;
+                                 /* قللنا المسافة فوق */
+                                 outline: none;
+                                 font-family: inherit;
+                                 color: #000;
+                                 line-height: 1.1;
+                                 /* قرب النص من الخط */
+                             }
+                             
+                             .form-suggesstion {
+                                 display: flex;
+                                 gap: 8px;
+                                 margin-bottom: 4px;
+                                 align-items: baseline;
+                                 flex-wrap: wrap;
+                             }
+                             
+                             .form-suggesstion .recommendation-line {
+                                 flex: 1 1 auto;
+                                 /* يسمح للحقل بالتمدد والانكماش حسب المساحة */
+                                 min-width: 0;
+                                 /* ضروري ليعمل flex بشكل صحيح داخل الحاوية */
+                                 width: auto;
+                                 /* يتجاوز العرض الثابت 57px */
+                             }
+                             
+                             .moeana {
+                                 flex: 1 1 auto;
+                                 /* اجعله مرنًا وقابلاً للتمدد والانكماش */
+                                 /* min-width: 100px; حد أدنى معقول */
+                                 width: 130px;
+                                 padding: 4px;
+                                 border: none;
+                                 border-bottom: 1px dotted #9ca3af;
+                                 background: transparent;
+                                 font-size: 13pt;
+                                 font-weight: 700;
+                                 outline: none;
+                             }
+                             
+                             .short_space {
+                                 min-width: 36px;
+                                 font-size: 18px;
+                                 font-weight: 700;
+                                 color: #1f2937;
+                                 margin-right: -63px;
+                                 ;
+                                 white-space: nowrap;
+                             }
+                             
+                             .twasiat {
+                                 color: red;
+                                 width: 30px;
+                             }
+                             
+                             .recommendation-lines-inline .line {
+                                 border-bottom: 1.5px dotted #9ca3af;
+                                 height: 20px;
+                                 width: 100%;
+                             }
+                             
+                             .sig-lines {
+                                 display: flex;
+                                 flex-direction: column;
+                                 align-items: flex-end;
+                                 margin-top: 12px;
+                                 gap: 6px;
+                             }
+                             
+                             .dot-line-2 {
+                                 font-size: 14px;
+                                 color: #333;
+                                 letter-spacing: 2px;
+                                 direction: rtl;
+                                 width: 100%;
+                                 text-align: right;
+                                 margin-left: -38px;
+                             }
+                             
+                             .dot-line {
+                                 font-size: 14px;
+                                 color: #333;
+                                 letter-spacing: 2px;
+                                 direction: rtl;
+                                 width: 100%;
+                                 text-align: right;
+                             }
+                             
+                             .director-name {
+                                 text-align: right;
+                                 margin-top: 25px;
+                                 border-top: 2px solid #4a5568;
+                                 padding-top: 10px;
+                                 line-height: 1.6;
+                             }
+                             
+                             .rank-line {
+                                 font-weight: 700;
+                                 font-size: 15px;
+                                 color: #000;
+                             }
+                             
+                             .name-line {
+                                 font-size: 15px;
+                                 font-weight: 700;
+                                 color: #111;
+                                 margin-top: -2px;
+                             }
+                             
+                             .title-line {
+                                 font-size: 14px;
+                                 color: #333;
+                                 margin-top: -2px;
+                             }
+                             
+                             .footer-director {
+                                 display: flex;
+                                 font-family: 'Cairo', sans-serif;
+                                 margin-top: 37px;
+                                 margin-right: 540px;
+                                 flex-direction: column;
+                                 /* ترتيب عمودي */
+                                 align-items: flex-start;
+                                 /* محاذاة لليسار */
+                                 padding: 10px 0 0 20px;
+                                 /* مسافة من الأعلى والشمال */
+                                 max-width: 200px;
+                                 /* منع تجاوز حدود الصفحة */
+                                 font-weight: 700;
+                                 font-size: 12pt;
+                                 line-height: 1.4;
+                                 color: #000;
+                             }
+                             
+                             .footer-director .rank {
+                                 margin: 0;
+                                 margin-right: 2px;
+                             }
+                             /* ظل وإبراز للحقل الفارغ */
+                             
+                             .clamped-input {
+                                 white-space: nowrap;
+                                 overflow: hidden;
+                                 text-overflow: clip;
+                                 /* يقطع النص عند النهاية */
+                                 direction: rtl;
+                                 display: inline-block;
+                                 /* يحافظ على العرض المحدد */
+                                 background: transparent;
+                                 border: none;
+                                 border-bottom: 1px dotted #9ca3af;
+                                 font-family: inherit;
+                                 font-size: inherit;
+                                 padding: 4px 6px;
+                                 vertical-align: bottom;
+                             }
+                             
+                             .footer-director .name {
+                                 margin: 2px 0;
+                                 margin-right: 49px;
+                             }
+                             
+                             .footer-director .title {
+                                 margin: 0;
+                                 margin-right: 49px;
+                             }
+                             
+                             .recommendation-textarea {
+                                 width: 100%;
+                                 box-sizing: border-box;
+                                 font-family: inherit;
+                                 font-size: 12pt;
+                                 font-weight: 600;
+                                 color: #000;
+                                 background: transparent;
+                                 border: none;
+                                 outline: none;
+                                 resize: none;
+                                 overflow: hidden;
+                                 line-height: 1.8;
+                                 /* نفس ارتفاع السطر بتاع الكتابة فوق الخط */
+                                 padding: 4px;
+                                 height: 165px;
+                                 /* عدلها حسب عدد السطور اللي محتاجها */
+                                 /* نفس الشكل المنقط بالضبط */
+                                 background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent calc(1.8em - 1px), #9ca3af calc(1.8em - 1px), #9ca3af 1.8em);
+                                 background-clip: content-box;
+                                 -webkit-print-color-adjust: exact;
+                                 print-color-adjust: exact;
+                             }
+                             /* تمنع كتابة سطر سابع نهائيًا */
+                             
+                             .recommendation-textarea:invalid {
+                                 border: 1px solid red;
+                                 /* اختياري */
+                             }
+                             /* تعديل تنسيق التوصيات لضمان عدم خروجها عن حدود الصفحة */
+                             
+                             .up_down {
+                                 min-width: 36px;
+                                 /* تم إزالة margin-top: -125px; الذي كان يسبب خروج العنصر */
+                                 font-weight: 700;
+                                 color: #1f2937;
+                                 align-self: flex-start;
+                                 /* لضمان محاذاة التوصيات مع بداية السطور */
+                             }
+                             /* تنسيق الرأس (Header) */
+                             
+                             .header {
+                                 display: flex;
+                                 align-items: flex-start;
+                                 justify-content: space-between;
+                                 padding-bottom: 12px;
+                                 margin-bottom: 16px;
+                             }
+                             
+                             .logo.giza {
+                                 width: 86px;
+                                 height: 86px;
+                                 display: flex;
+                                 align-items: center;
+                                 justify-content: center;
+                                 padding: 6px;
+                                 background: #fff
+                             }
+                             
+                             .logo.giza svg {
+                                 width: 64px;
+                                 height: 40px
+                             }
+                             /* المسار (مكرر المحتوى داخله) */
+                             
+                             .header-title {
+                                 flex: 1;
+                                 text-align: center;
+                                 padding: 0 12px;
+                                 margin: 0 auto;
+                             }
+                             
+                             .header-title h1 {
+                                 font-size: 24pt;
+                                 margin-bottom: 4px;
+                                 font-weight: 700;
+                             }
+                             /* تصغير حجم الخط ليتناسب مع A4 */
+                             
+                             .header-title p {
+                                 font-size: 18pt;
+                                 margin-top: -6px;
+                                 font-weight: 400;
+                                 color: #333;
+                                 margin-bottom: 6px;
+                             }
+                             
+                             .ticker-track {
+                                 display: inline-flex;
+                                 white-space: nowrap;
+                                 will-change: transform;
+                                 animation: tickerMove var(--ticker-duration, 120s) linear infinite;
+                             }
+                             
+                             @keyframes tickerMove {
+                                 0% {
+                                     transform: translateX(0);
+                                 }
+                                 100% {
+                                     transform: translateX(-50%);
+                                 }
+                             }
+                             /* تصغير حجم الخط */
+                             
+                             .red-text {
+                                 color: #d32f2f;
+                                 margin-top: -10px;
+                                 font-weight: 800;
+                                 font-size: 24px
+                             }
+                             /* تصغير حجم الخط */
+                             
+                             .logo.eagle img {
+                                 width: 116px;
+                                 height: 86px;
+                                 object-fit: contain
+                             }
+                             /* تنسيق الجدول (إذا كان موجوداً) */
+                             
+                             .table-header {
+                                 width: 100%;
+                                 border-collapse: collapse;
+                                 margin: 10px 0;
+                                 background: #fff
+                             }
+                             
+                             .table-header td {
+                                 border: 2px solid #333;
+                                 padding: 10px;
+                                 height: 56px;
+                                 text-align: center;
+                                 font-weight: 700
+                             }
+                             /* تنسيق حقول النموذج */
+                             
+                             .form-row,
+                             .form-group {
+                                 display: flex;
+                                 gap: 8px;
+                                 align-items: baseline;
+                                 margin-bottom: 11px;
+                                 flex-wrap: wrap
+                             }
+                             /* استخدام baseline للمحاذاة وتصغير الهامش */
+                             
+                             .form-row {
+                                 flex-wrap: wrap
+                             }
+                             
+                             label {
+                                 min-width: 36px;
+                                 font-weight: bold;
+                                 font-size: 15pt;
+                                 color: black;
+                                 white-space: nowrap;
+                             }
+                             /* منع كسر سطر التسمية */
+                             
+                             .move_ment {
+                                 flex: 1;
+                                 padding: 8px;
+                                 border: none;
+                                 width: 42px;
+                                 border-bottom: 2px dotted #9ca3af;
+                                 background: transparent;
+                                 font-size: 13px;
+                                 outline: none
+                             }
+                             
+                             input[type=text],
+                             textarea {
+                                 flex: 1;
+                                 width: 50px;
+                                 padding: 4px;
+                                 border: none;
+                                 border-bottom: 1px dotted #9ca3af;
+                                 background: transparent;
+                                 font-size: 12pt;
+                                 font-weight: 600;
+                                 ;
+                                 outline: none;
+                                 min-width: 50px;
+                             }
+                             /* تصغير حجم الخط والحدود */
+                             
+                             textarea {
+                                 min-height: 84px;
+                                 border: 1px dotted #9ca3af;
+                                 padding: 10px
+                             }
+                             
+                             .mixed-input-wrapper {
+                                 position: relative;
+                                 display: flex;
+                                 flex: 1;
+                             }
+                             
+                             .mixed-input-wrapper .fixed-text {
+                                 position: relative;
+                                 right: 0;
+                                 font-weight: bold;
+                                 color: #1f2937;
+                                 white-space: nowrap;
+                                 margin-left: 5px;
+                             }
+                             /* تعديل position */
+                             
+                             .input-group {
+                                 display: flex;
+                                 gap: 8px;
+                                 align-items: center
+                             }
+                             
+                             بخى {
+                                 width: 80px
+                             }
+                             /* تصغير الهامش */
+                             
+                             .opinion-header {
+                                 text-align: center;
+                                 margin-bottom: 8px
+                             }
+                             
+                             .opinion-header h2 {
+                                 font-size: 18pt;
+                                 margin-top: 27px;
+                                 font-weight: 700
+                             }
+                             
+                             .opinion-header p {
+                                 font-size: 16pt;
+                                 color: #6b7280
+                             }
+                             /* تنسيق التذييل (Footer) */
+                             
+                             .footer {
+                                 display: flex;
+                                 gap: 14px;
+                                 /* تصغير الفجوة بين الصناديق */
+                                 justify-content: space-between;
+                                 align-items: flex-end;
+                                 margin-top: 40px;
+                                 padding-top: 10px;
+                             }
+                             
+                             .signature-box {
+                                 flex: 1;
+                                 text-align: center;
+                                 min-width: 100px;
+                             }
+                             /* ضمان وجود حد أدنى للعرض */
+                             
+                             .signature-line {
+                                 border-top: 2px solid #333;
+                                 margin-top: 20px;
+                                 height: 1px
+                             }
+                             
+                             .director-name {
+                                 text-align: right;
+                                 margin-top: 18px;
+                                 border-top: 2px solid #4a5568;
+                                 padding-top: 12px;
+                                 width: 100%;
+                             }
+                             
+                             .director-name p:first-child {
+                                 font-weight: 700
+                             }
+                             
+                             .form-group>input#address,
+                             .form-group>input#businessActivity,
+                             .form-group>input#siteInfo {
+                                 flex: 1 1 auto;
+                                 /* ينمو ويشغل المساحة المتاحة */
+                                 min-width: 0;
+                                 /* مهم لعمل الحقل بالكامل داخل flex container */
+                                 max-width: 100%;
+                                 box-sizing: border-box;
+                             }
+                             /* لو الحقول جوه form-row (صف) نفس الفكرة */
+                             
+                             .form-row input#city,
+                             .form-row input#village {
+                                 min-width: 0;
+                                 flex: 1 1 40%;
+                             }
+                             /* ================================================================= */
+                             /* تعديلات خاصة بالطباعة لضمان التوافق مع A4 */
+                             /* ================================================================= */
+                             /* ============================= */
+                             /* 📺 تحسين العرض على الشاشات الكبيرة */
+                             /* ============================= */
+                             
+                             @media screen and (min-width: 1200px) {
+                                 .page {
+                                     max-width: 240mm;
+                                     ;
+                                     /* عرض A4 */
+                                     min-height: 297mm;
+                                     /* ارتفاع A4 */
+                                     margin: 20px auto;
+                                     background: #fdfdfd;
+                                     padding: 20mm;
+                                     /* هوامش مناسبة للطباعة */
+                                     border: 1px solid #d7dbe6;
+                                     box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+                                     page-break-after: always;
+                                 }
+                                 .table_certifcate {
+                                     margin-right: 582px;
+                                 }
+                             }
+                             
+                             @media screen and (min-width: 1600px) {
+                                 .page {
+                                     transform-origin: top center;
+                                 }
+                             }
+                             
+                             @media screen and (min-width: 1920px) {
+                                 .page {
+                                     transform-origin: top center;
+                                 }
+                             }
+                             
+                             @media print {
+                                 /* إعدادات الصفحة الأساسية للطباعة */
+                                 @page {
+                                     size: A4;
+                                     margin: 10mm;
+                                     /* هوامش طباعة أصغر */
+                                 }
+                                 body {
+                                     background: #fff;
+                                     padding: 0;
+                                     font-size: 10pt;
+                                     /* تصغير حجم الخط قليلاً للطباعة */
+                                 }
+                                 .controls {
+                                     display: none;
+                                 }
+                                 .page {
+                                     box-shadow: none;
+                                     border: none;
+                                     /* إزالة الحدود في الطباعة */
+                                     margin: 0;
+                                     padding: 0;
+                                     /* الهوامش يتم التحكم بها عن طريق @page */
+                                     max-width: 100%;
+                                     min-height: auto;
+                                 }
+                                 @media print {
+                                     .validation-banner {
+                                         display: none !important;
+                                     }
+                                     .field-error {
+                                         outline: none !important;
+                                         background: transparent !important;
+                                     }
+                                     .no-print {
+                                         display: none !important;
+                                     }
+                                     .ticker-tape {
+                                         display: none !important;
+                                     }
+                                     .controls {
+                                        justify-content:flex-start; gap:10px; margin-bottom:12px; display:flex;
+                                     }
+                                 }
+                                 button {
+                                     display: none;
+                                 }
+                                 .recommendation-textarea {
+                                     width: 100%;
+                                     box-sizing: border-box;
+                                     font-family: inherit;
+                                     font-size: 12pt;
+                                     font-weight: 600;
+                                     color: #000;
+                                     background: transparent;
+                                     border: none;
+                                     outline: none;
+                                     resize: none;
+                                     overflow: hidden;
+                                     line-height: 1.8;
+                                     padding: 4px;
+                                     height: 165px;
+                                     background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent calc(1.8em - 1px), #9ca3af calc(1.8em - 1px), #9ca3af 1.8em);
+                                     background-clip: content-box;
+                                     -webkit-print-color-adjust: exact;
+                                     print-color-adjust: exact;
+                                 }
+                                 /* إزالة الخلفية من حقول الإدخال لتبدو نظيفة في الطباعة */
+                                 input[type=text],
+                                 textarea,
+                                 .date-part,
+                                 .move_ment {
+                                     background: transparent !important;
+                                     border-style: dotted !important;
+                                     /* بدل solid */
+                                     border-width: 0 0 1px 0 !important;
+                                     padding: 0 2px;
+                                 }
+                                 textarea {
+                                     min-height: 84px;
+                                     border: 1px dotted #9ca3af;
+                                     padding: 10px;
+                                 }
+                                 .recommendation-lines-inline {
+                                     flex: 1;
+                                     display: flex;
+                                     flex-direction: column;
+                                     gap: 14px;
+                                     width: 100%;
+                                 }
+                                 .validation-banner {
+                                    justify-content:flex-start; gap:10px; margin-bottom:12px; display:flex;
+                                 }
+                                 .recommendation-line {
+                                     flex: 1 1 auto;
+                                     /* يسمح لها بالتمدد */
+                                     min-width: 0;
+                                     /* مهم داخل flex علشان لا يتسبب العنصر في overflow الحاوية */
+                                     width: auto;
+                                     /* يتجاهل width:57px العام */
+                                     box-sizing: border-box;
+                                     padding: 4px;
+                                     border: none;
+                                     border-bottom: 1px dotted #9ca3af;
+                                     font-family: inherit;
+                                     font-size: 12pt;
+                                 }
+                                 /* إصلاح مشكلة الـ flex-wrap في الطباعة */
+                                 .form-row {
+                                     display: flex;
+                                     flex-wrap: wrap;
+                                     align-items: baseline;
+                                 }
+                                 /* التأكد من ظهور محتوى حقول الإدخال */
+                                 input,
+                                 textarea {
+                                     color: #000 !important;
+                                 }
+                                 /* إصلاح مشكلة التوصيات */
+                                 .up_down {
+                                     margin-top: 0 !important;
+                                     /* إزالة الهامش السالب */
+                                 }
+                                 /* إخفاء النص الشفاف في وضع القراءة فقط */
+                                 .readonly-textarea {
+                                     color: #000 !important;
+                                     /* إظهار النص في الطباعة */
+                                     pointer-events: auto;
+                                 }
+                                 /* إزالة الظلال والزخارف غير الضرورية */
+                                 /* تنسيق الشاشات الصغيرة (للعرض وليس للطباعة) */
+                                 @media (max-width:700px) {
+                                     .header {
+                                         flex-direction: column;
+                                         align-items: center
+                                     }
+                                     .logo.giza,
+                                     .logo.eagle {
+                                         margin-bottom: 10px
+                                     }
+                                     .form-row {
+                                         flex-direction: column;
+                                         align-items: flex-start;
+                                     }
+                                     .mixed-input-wrapper {
+                                         flex-direction: column;
+                                     }
+                                     .mixed-input-wrapper input {
+                                         width: 100%;
+                                     }
+                                 }
+                             }
