@@ -1,0 +1,51 @@
+{
+    "name": "certificate_app",
+    "version": "1.0.0",
+    "description": "برنامج شهادة الصلاحية",
+    "main": "main.js",
+    "type": "commonjs",
+    "scripts": {
+        "start": "electron .",
+        "build": "electron-builder"
+    },
+    "author": "Akmal Sobhy",
+    "license": "MIT",
+    "devDependencies": {
+        "electron": "^39.2.0",
+        "electron-builder": "^24.6.0"
+    },
+    "dependencies": {
+        "node-machine-id": "^1.1.12",
+        "systeminformation": "^5.27.11"
+    },
+    "build": {
+        "appId": "com.oceango.certificate",
+        "productName": "شهادة موافقة",
+        "files": [
+            "**/*",
+            "!dist",
+            "!node_modules/.cache"
+        ],
+        "extraResources": [{
+                "from": "assets/",
+                "to": "assets/"
+            },
+            {
+                "from": "assets/fonts/",
+                "to": "assets/fonts/"
+            },
+            { "from": "assets/fonts/AL-Battar.ttf", "to": "fonts/AL-Battar.ttf" }
+        ],
+        "directories": {
+            "output": "dist"
+        },
+        "win": {
+            "icon": "assets/eltenmiaa.ico",
+            "target": "nsis"
+        },
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true
+        }
+    }
+}
